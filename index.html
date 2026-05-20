@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 de Mayo | Cartas de un Necio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garand:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Dancing+Script:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- FONDOS DINÁMICOS Y PÉTALOS -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div id="petals-container"></div>
+
+    <!-- REPRODUCTOR VINTAGE FLOTANTE + LLUVIA -->
+    <div class="player-container">
+        <audio id="bg-music" loop src="necio.mp3"></audio>
+        <audio id="rain-audio" loop src="lluvia.mp3"></audio>
+
+        <button class="player-btn" id="audio-toggle" title="Música">
+            <div class="vinyl" id="vinyl-icon">🌹</div>
+            <div class="track-info">
+                <span class="track-title">Necio</span>
+                <span class="track-artist">Romeo Santos</span>
+            </div>
+        </button>
+        <div class="volume-box">
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.6">
+        </div>
+
+        <!-- Interruptor de Lluvia -->
+        <button class="rain-btn" id="rain-toggle" title="Activar Lluvia">🌧️</button>
+    </div>
+
+    <!-- CABECERA PRINCIPAL CON RELOJ DINÁMICO -->
+    <header>
+        <span class="king-badge" id="secret-trigger">👑 20 de Mayo 👑</span>
+        <h1>Cartas para un Amor Necio</h1>
+        <p class="subtitle" id="dynamic-greeting">Una correspondencia prohibida, tinta sobre papel, y el eco de una
+            guitarra que se niega a olvidarte.</p>
+    </header>
+
+    <!-- ESCRITORIO DE SOBRES (Giro 3D y Apertura) -->
+    <main class="desk-container">
+        <div class="envelopes-grid" id="envelopes-container">
+            <!-- Renderizado desde JS -->
+        </div>
+    </main>
+
+    <!-- MODAL DE LECTURA DE CARTA -->
+    <div class="overlay" id="letter-overlay">
+        <!-- El papel tiene el efecto vela (candle-flicker) -->
+        <div class="letter-paper candle-flicker" id="paper-scroll">
+            <div class="reading-progress-container">
+                <div class="reading-progress-bar" id="progress-bar"></div>
+            </div>
+
+            <button class="close-btn" id="close-letter">Quemar y Cerrar 🔥</button>
+
+            <div class="letter-meta fade-in-section" id="meta-section">
+                <p><strong>De:</strong> El escritor necio</p>
+                <p><strong>Para:</strong> La musa de mis madrugadas</p>
+                <p><strong>Fecha:</strong> 20 de Mayo, 2026</p>
+            </div>
+
+            <h2 class="poem-title fade-in-section" id="modal-title"></h2>
+
+            <div class="letter-body fade-in-section" id="modal-letter"></div>
+
+            <!-- POEMA CENTRADO -->
+            <div class="poem-body" id="modal-poem"></div>
+
+            <!-- FIRMA INTERACTIVA -->
+            <div class="signature hidden" id="modal-signature">Con amor indomable,<br>Tu Necio.</div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 &mdash; Letras de carbón, oro y fuego.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
